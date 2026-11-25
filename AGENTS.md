@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- App UI lives in src/components/app (shell + shared glass primitives); sample data in src/lib/data.ts until Cloud is enabled — keeps modules swappable to real queries.

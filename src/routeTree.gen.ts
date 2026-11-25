@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutomatizacionRouteImport } from './routes/automatizacion'
+import { Route as CalendarioRouteImport } from './routes/calendario'
+import { Route as DocumentosRouteImport } from './routes/documentos'
+import { Route as EnrolamientosRouteImport } from './routes/enrolamientos'
+import { Route as HorariosRouteImport } from './routes/horarios'
+import { Route as InsumosRouteImport } from './routes/insumos'
+import { Route as OrdenesRouteImport } from './routes/ordenes'
+import { Route as ProgresoRouteImport } from './routes/progreso'
+import { Route as SeguridadRouteImport } from './routes/seguridad'
+import { Route as TareasRouteImport } from './routes/tareas'
+import { Route as TransporteRouteImport } from './routes/transporte'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomatizacionRoute = AutomatizacionRouteImport.update({
+  id: '/automatizacion',
+  path: '/automatizacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentosRoute = DocumentosRouteImport.update({
+  id: '/documentos',
+  path: '/documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnrolamientosRoute = EnrolamientosRouteImport.update({
+  id: '/enrolamientos',
+  path: '/enrolamientos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HorariosRoute = HorariosRouteImport.update({
+  id: '/horarios',
+  path: '/horarios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsumosRoute = InsumosRouteImport.update({
+  id: '/insumos',
+  path: '/insumos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdenesRoute = OrdenesRouteImport.update({
+  id: '/ordenes',
+  path: '/ordenes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgresoRoute = ProgresoRouteImport.update({
+  id: '/progreso',
+  path: '/progreso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeguridadRoute = SeguridadRouteImport.update({
+  id: '/seguridad',
+  path: '/seguridad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TareasRoute = TareasRouteImport.update({
+  id: '/tareas',
+  path: '/tareas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransporteRoute = TransporteRouteImport.update({
+  id: '/transporte',
+  path: '/transporte',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automatizacion': typeof AutomatizacionRoute
+  '/calendario': typeof CalendarioRoute
+  '/documentos': typeof DocumentosRoute
+  '/enrolamientos': typeof EnrolamientosRoute
+  '/horarios': typeof HorariosRoute
+  '/insumos': typeof InsumosRoute
+  '/ordenes': typeof OrdenesRoute
+  '/progreso': typeof ProgresoRoute
+  '/seguridad': typeof SeguridadRoute
+  '/tareas': typeof TareasRoute
+  '/transporte': typeof TransporteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/automatizacion': typeof AutomatizacionRoute
+  '/calendario': typeof CalendarioRoute
+  '/documentos': typeof DocumentosRoute
+  '/enrolamientos': typeof EnrolamientosRoute
+  '/horarios': typeof HorariosRoute
+  '/insumos': typeof InsumosRoute
+  '/ordenes': typeof OrdenesRoute
+  '/progreso': typeof ProgresoRoute
+  '/seguridad': typeof SeguridadRoute
+  '/tareas': typeof TareasRoute
+  '/transporte': typeof TransporteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automatizacion': typeof AutomatizacionRoute
+  '/calendario': typeof CalendarioRoute
+  '/documentos': typeof DocumentosRoute
+  '/enrolamientos': typeof EnrolamientosRoute
+  '/horarios': typeof HorariosRoute
+  '/insumos': typeof InsumosRoute
+  '/ordenes': typeof OrdenesRoute
+  '/progreso': typeof ProgresoRoute
+  '/seguridad': typeof SeguridadRoute
+  '/tareas': typeof TareasRoute
+  '/transporte': typeof TransporteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/automatizacion'
+    | '/calendario'
+    | '/documentos'
+    | '/enrolamientos'
+    | '/horarios'
+    | '/insumos'
+    | '/ordenes'
+    | '/progreso'
+    | '/seguridad'
+    | '/tareas'
+    | '/transporte'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/automatizacion'
+    | '/calendario'
+    | '/documentos'
+    | '/enrolamientos'
+    | '/horarios'
+    | '/insumos'
+    | '/ordenes'
+    | '/progreso'
+    | '/seguridad'
+    | '/tareas'
+    | '/transporte'
+  id:
+    | '__root__'
+    | '/'
+    | '/automatizacion'
+    | '/calendario'
+    | '/documentos'
+    | '/enrolamientos'
+    | '/horarios'
+    | '/insumos'
+    | '/ordenes'
+    | '/progreso'
+    | '/seguridad'
+    | '/tareas'
+    | '/transporte'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomatizacionRoute: typeof AutomatizacionRoute
+  CalendarioRoute: typeof CalendarioRoute
+  DocumentosRoute: typeof DocumentosRoute
+  EnrolamientosRoute: typeof EnrolamientosRoute
+  HorariosRoute: typeof HorariosRoute
+  InsumosRoute: typeof InsumosRoute
+  OrdenesRoute: typeof OrdenesRoute
+  ProgresoRoute: typeof ProgresoRoute
+  SeguridadRoute: typeof SeguridadRoute
+  TareasRoute: typeof TareasRoute
+  TransporteRoute: typeof TransporteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automatizacion': {
+      id: '/automatizacion'
+      path: '/automatizacion'
+      fullPath: '/automatizacion'
+      preLoaderRoute: typeof AutomatizacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentos': {
+      id: '/documentos'
+      path: '/documentos'
+      fullPath: '/documentos'
+      preLoaderRoute: typeof DocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enrolamientos': {
+      id: '/enrolamientos'
+      path: '/enrolamientos'
+      fullPath: '/enrolamientos'
+      preLoaderRoute: typeof EnrolamientosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/horarios': {
+      id: '/horarios'
+      path: '/horarios'
+      fullPath: '/horarios'
+      preLoaderRoute: typeof HorariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insumos': {
+      id: '/insumos'
+      path: '/insumos'
+      fullPath: '/insumos'
+      preLoaderRoute: typeof InsumosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ordenes': {
+      id: '/ordenes'
+      path: '/ordenes'
+      fullPath: '/ordenes'
+      preLoaderRoute: typeof OrdenesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progreso': {
+      id: '/progreso'
+      path: '/progreso'
+      fullPath: '/progreso'
+      preLoaderRoute: typeof ProgresoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguridad': {
+      id: '/seguridad'
+      path: '/seguridad'
+      fullPath: '/seguridad'
+      preLoaderRoute: typeof SeguridadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tareas': {
+      id: '/tareas'
+      path: '/tareas'
+      fullPath: '/tareas'
+      preLoaderRoute: typeof TareasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transporte': {
+      id: '/transporte'
+      path: '/transporte'
+      fullPath: '/transporte'
+      preLoaderRoute: typeof TransporteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomatizacionRoute: AutomatizacionRoute,
+  CalendarioRoute: CalendarioRoute,
+  DocumentosRoute: DocumentosRoute,
+  EnrolamientosRoute: EnrolamientosRoute,
+  HorariosRoute: HorariosRoute,
+  InsumosRoute: InsumosRoute,
+  OrdenesRoute: OrdenesRoute,
+  ProgresoRoute: ProgresoRoute,
+  SeguridadRoute: SeguridadRoute,
+  TareasRoute: TareasRoute,
+  TransporteRoute: TransporteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
