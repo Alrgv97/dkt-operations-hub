@@ -17,8 +17,11 @@ import { Route as EnrolamientosRouteImport } from './routes/enrolamientos'
 import { Route as HorariosRouteImport } from './routes/horarios'
 import { Route as InsumosRouteImport } from './routes/insumos'
 import { Route as OrdenesRouteImport } from './routes/ordenes'
+import { Route as PantallasRouteImport } from './routes/pantallas'
+import { Route as PlanningRouteImport } from './routes/planning'
 import { Route as ProgresoRouteImport } from './routes/progreso'
 import { Route as SeguridadRouteImport } from './routes/seguridad'
+import { Route as SincronizacionRouteImport } from './routes/sincronizacion'
 import { Route as TareasRouteImport } from './routes/tareas'
 import { Route as TransporteRouteImport } from './routes/transporte'
 
@@ -62,6 +65,16 @@ const OrdenesRoute = OrdenesRouteImport.update({
   path: '/ordenes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PantallasRoute = PantallasRouteImport.update({
+  id: '/pantallas',
+  path: '/pantallas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanningRoute = PlanningRouteImport.update({
+  id: '/planning',
+  path: '/planning',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgresoRoute = ProgresoRouteImport.update({
   id: '/progreso',
   path: '/progreso',
@@ -70,6 +83,11 @@ const ProgresoRoute = ProgresoRouteImport.update({
 const SeguridadRoute = SeguridadRouteImport.update({
   id: '/seguridad',
   path: '/seguridad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SincronizacionRoute = SincronizacionRouteImport.update({
+  id: '/sincronizacion',
+  path: '/sincronizacion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TareasRoute = TareasRouteImport.update({
@@ -92,8 +110,11 @@ export interface FileRoutesByFullPath {
   '/horarios': typeof HorariosRoute
   '/insumos': typeof InsumosRoute
   '/ordenes': typeof OrdenesRoute
+  '/pantallas': typeof PantallasRoute
+  '/planning': typeof PlanningRoute
   '/progreso': typeof ProgresoRoute
   '/seguridad': typeof SeguridadRoute
+  '/sincronizacion': typeof SincronizacionRoute
   '/tareas': typeof TareasRoute
   '/transporte': typeof TransporteRoute
 }
@@ -106,8 +127,11 @@ export interface FileRoutesByTo {
   '/horarios': typeof HorariosRoute
   '/insumos': typeof InsumosRoute
   '/ordenes': typeof OrdenesRoute
+  '/pantallas': typeof PantallasRoute
+  '/planning': typeof PlanningRoute
   '/progreso': typeof ProgresoRoute
   '/seguridad': typeof SeguridadRoute
+  '/sincronizacion': typeof SincronizacionRoute
   '/tareas': typeof TareasRoute
   '/transporte': typeof TransporteRoute
 }
@@ -121,8 +145,11 @@ export interface FileRoutesById {
   '/horarios': typeof HorariosRoute
   '/insumos': typeof InsumosRoute
   '/ordenes': typeof OrdenesRoute
+  '/pantallas': typeof PantallasRoute
+  '/planning': typeof PlanningRoute
   '/progreso': typeof ProgresoRoute
   '/seguridad': typeof SeguridadRoute
+  '/sincronizacion': typeof SincronizacionRoute
   '/tareas': typeof TareasRoute
   '/transporte': typeof TransporteRoute
 }
@@ -137,8 +164,11 @@ export interface FileRouteTypes {
     | '/horarios'
     | '/insumos'
     | '/ordenes'
+    | '/pantallas'
+    | '/planning'
     | '/progreso'
     | '/seguridad'
+    | '/sincronizacion'
     | '/tareas'
     | '/transporte'
   fileRoutesByTo: FileRoutesByTo
@@ -151,8 +181,11 @@ export interface FileRouteTypes {
     | '/horarios'
     | '/insumos'
     | '/ordenes'
+    | '/pantallas'
+    | '/planning'
     | '/progreso'
     | '/seguridad'
+    | '/sincronizacion'
     | '/tareas'
     | '/transporte'
   id:
@@ -165,8 +198,11 @@ export interface FileRouteTypes {
     | '/horarios'
     | '/insumos'
     | '/ordenes'
+    | '/pantallas'
+    | '/planning'
     | '/progreso'
     | '/seguridad'
+    | '/sincronizacion'
     | '/tareas'
     | '/transporte'
   fileRoutesById: FileRoutesById
@@ -180,8 +216,11 @@ export interface RootRouteChildren {
   HorariosRoute: typeof HorariosRoute
   InsumosRoute: typeof InsumosRoute
   OrdenesRoute: typeof OrdenesRoute
+  PantallasRoute: typeof PantallasRoute
+  PlanningRoute: typeof PlanningRoute
   ProgresoRoute: typeof ProgresoRoute
   SeguridadRoute: typeof SeguridadRoute
+  SincronizacionRoute: typeof SincronizacionRoute
   TareasRoute: typeof TareasRoute
   TransporteRoute: typeof TransporteRoute
 }
@@ -244,6 +283,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdenesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pantallas': {
+      id: '/pantallas'
+      path: '/pantallas'
+      fullPath: '/pantallas'
+      preLoaderRoute: typeof PantallasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planning': {
+      id: '/planning'
+      path: '/planning'
+      fullPath: '/planning'
+      preLoaderRoute: typeof PlanningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/progreso': {
       id: '/progreso'
       path: '/progreso'
@@ -256,6 +309,13 @@ declare module '@tanstack/react-router' {
       path: '/seguridad'
       fullPath: '/seguridad'
       preLoaderRoute: typeof SeguridadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sincronizacion': {
+      id: '/sincronizacion'
+      path: '/sincronizacion'
+      fullPath: '/sincronizacion'
+      preLoaderRoute: typeof SincronizacionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tareas': {
@@ -284,8 +344,11 @@ const rootRouteChildren: RootRouteChildren = {
   HorariosRoute: HorariosRoute,
   InsumosRoute: InsumosRoute,
   OrdenesRoute: OrdenesRoute,
+  PantallasRoute: PantallasRoute,
+  PlanningRoute: PlanningRoute,
   ProgresoRoute: ProgresoRoute,
   SeguridadRoute: SeguridadRoute,
+  SincronizacionRoute: SincronizacionRoute,
   TareasRoute: TareasRoute,
   TransporteRoute: TransporteRoute,
 }
