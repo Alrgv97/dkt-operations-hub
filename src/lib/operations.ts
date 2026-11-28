@@ -7,6 +7,11 @@ export function isPlanningActionAllowed(action: string) {
 export function meetsEnrollmentLeadTime(visit: string, now = Date.now()) {
   return Number.isFinite(Date.parse(visit)) && Date.parse(visit) - now >= 24 * 60 * 60 * 1000;
 }
+export function getStockAfterMovement(stock: number, quantity: number, direction: "Entrada" | "Salida") {
+  if (!Number.isInteger(quantity) || quantity <= 0) return null;
+  const result = stock + (direction === "Entrada" ? quantity : -quantity);
+  return result >= 0 ? result : null;
+}
 export function isValidRut(value: string) {
   const clean = value.replace(/[.\s-]/g, "").toUpperCase();
   if (!/^\d{7,8}[0-9K]$/.test(clean)) return false;
@@ -37,3 +42,11 @@ export const demoAnswers = [
   { keywords: /pendiente|sincron|reflej|cambios/i, question: "¿Qué significa pendiente de sincronización?", answer: "El cambio todavía no está confirmado en el documento oficial. Revisá el panel de sincronización y el archivo fuente. Si aparece un error, revisá el acceso y reintentá; no interpretes un cambio pendiente como confirmado.", source: "Experiencia operacional · Panel de sincronización", excerpt: "Estados: Sincronizado, Pendiente y Error de sincronización." },
   { keywords: /stock|inventario|insumo|salida/i, question: "¿Cómo reviso el impacto de una salida?", answer: "Seleccioná el insumo, la ubicación y la cantidad. Antes de confirmar, revisá el stock resultante y la alerta de mínimo. Una salida no puede dejar el stock negativo.", source: "Experiencia operacional · Entrada y salida de insumos", excerpt: "Previsualización antes de guardar e impacto sobre stock." },
 ];
+export function getDemoAnswer(question: string) {
+  const match = demoAnswers.find((item) => item.keywords.test(question));
+  return match ? { answer: match.answer, source: match.source, excerpt: match.excerpt } : {
+    answer: "No puedo confirmar ese dato: los documentos oficiales todavía no están conectados. Puedo explicar las restricciones del planning, el plazo de enrolamiento, la sincronización y el impacto de una salida de insumos a partir del brief de esta maqueta.",
+    source: "Brief de la maqueta · Disponibilidad de fuentes",
+    excerpt: "Fuentes oficiales desconectadas. No hay verificación documental ni búsqueda en Google Workspace.",
+  };
+}

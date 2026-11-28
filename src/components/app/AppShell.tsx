@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
-import { useState, type ReactNode } from "react";
-import { Monitor, RefreshCw, Shield, LayoutDashboard, FileText, Package, Truck, UserPlus, ShieldCheck, CalendarDays, ListChecks, TrendingUp, Clock, ShoppingCart, Workflow, Sparkles, X, Send, Search } from "lucide-react";
+import { motion } from "framer-motion";
+import { type ReactNode } from "react";
+import { Monitor, RefreshCw, LayoutDashboard, FileText, Package, Truck, UserPlus, ShieldCheck, CalendarDays, ListChecks, TrendingUp, Clock, ShoppingCart, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Access } from "./Access";
 import { useOperations } from "./OperationsContext";
-import { Button } from "@/components/ui/button";
+import { Copilot } from "./Copilot";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -55,37 +55,5 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
       <Copilot />
     </div>
-  );
-}
-
-function Copilot() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <AnimatePresence>
-        {open && (
-          <motion.div initial={{ opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.96 }} transition={{ duration: 0.18 }} className="glass fixed bottom-24 right-6 z-50 flex h-[480px] w-[360px] flex-col overflow-hidden p-0">
-            <div className="flex items-center justify-between bg-gradient-primary px-4 py-3 text-primary-foreground">
-              <div className="flex items-center gap-2 font-display font-semibold"><Sparkles className="size-4" />Agente DKT Operations</div>
-              <button onClick={() => setOpen(false)} aria-label="Cerrar"><X className="size-4" /></button>
-            </div>
-            <div className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
-              <div className="rounded-2xl rounded-tl-sm bg-muted p-3">Asistente operacional DKT · Fuentes de demostración pendientes de conectar.</div>
-              <div className="flex flex-wrap gap-2">
-                {["¿Qué EPP exige el reglamento?", "Pasos del procedimiento de acogida", "Insumos bajo stock"].map((q) => <span key={q} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{q}</span>)}
-              </div>
-              <p className="text-xs text-muted-foreground">La documentación oficial todavía no está conectada.</p>
-            </div>
-            <div className="flex items-center gap-2 border-t border-border p-3">
-              <input placeholder="Pregunta sobre un documento…" className="flex-1 bg-transparent text-sm outline-none" />
-              <button className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground" aria-label="Enviar"><Send className="size-4" /></button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <motion.button whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }} onClick={() => setOpen((o) => !o)} className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-3 font-medium text-primary-foreground shadow-xl" aria-label="Abrir agente IA">
-        <Sparkles className="size-4" />Copilot
-      </motion.button>
-    </>
   );
 }

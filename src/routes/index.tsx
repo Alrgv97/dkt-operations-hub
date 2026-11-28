@@ -3,6 +3,7 @@ import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { Glass, Kpi, PageHeader, Pill, textStatus } from "@/components/app/ui";
 import { activity, alerts, events, kpis, tasks, trips, weekly } from "@/lib/data";
 import { seo } from "@/lib/seo";
+import { useOperations } from "@/components/app/OperationsContext";
 
 export const Route = createFileRoute("/")({
   head: () => seo("Dashboard", "KPIs, actividad, alertas y tareas del equipo de Acogida."),
@@ -10,11 +11,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { profile, inventory, entries, visitors } = useOperations();
+  const low = inventory.filter((item) => item.stock < item.min).length;
+  const summaryKpis = kpis.map((item) => item.label === "Insumos bajo stock" ? { ...item, value: String(low) } : item.label === "Enrolamientos activos" ? { ...item, value: String(visitors.filter((visitor) => visitor.col === "Activo").length), delta: `${visitors.length} registros demo` } : item);
   return (
     <>
-      <PageHeader title="Buenos días, Ana" subtitle="Martes 24 de noviembre · Resumen operativo de Acogida" />
+      <PageHeader title={profile ? `Hola, ${profile.name.split(" ")[0] ?? profile.name}` : "DKT Logistics Operations Hub"} subtitle="Ready to play · Resumen operativo de Acogida · Demostración" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {kpis.map((k, i) => <Kpi key={k.label} label={k.label} value={k.value} hint={k.delta} status={k.status} i={i} />)}
+        {summaryKpis.map((k, i) => <Kpi key={k.label} label={k.label} value={k.value} hint={k.delta} status={k.status} i={i} />)}
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
         <Glass className="xl:col-span-2" delay={0.1}>
@@ -36,7 +40,7 @@ function Index() {
         </Glass>
         <Glass delay={0.2}>
           <h2 className="mb-3 font-display font-semibold">Actividad reciente</h2>
-          <ol className="relative space-y-4 border-l border-border pl-4">{activity.map((a) => <li key={a.what} className="text-sm"><span className="absolute -left-1 mt-1.5 size-2 rounded-full bg-primary" /><b>{a.who}</b> {a.what}<div className="text-xs text-muted-foreground">{a.when}</div></li>)}</ol>
+          <ol className="relative space-y-4 border-l border-border pl-4">{entries.slice(0, 3).map((entry) => <li key={entry.id} className="text-sm"><b>{entry.user}</b> · {entry.action}<div className="mt-1 text-xs text-muted-foreground">{entry.date} · {entry.state === "pending" ? "Pendiente" : entry.state === "error" ? "Error · demo" : "Sincronizado · demo"}</div></li>)}{activity.slice(0, entries.length ? 1 : 4).map((a) => <li key={a.what} className="text-sm"><span className="absolute -left-1 mt-1.5 size-2 rounded-full bg-primary" /><b>{a.who}</b> {a.what}<div className="text-xs text-muted-foreground">{a.when} · Ejemplo</div></li>)}</ol>
         </Glass>
         <Glass delay={0.25}>
           <div className="mb-3 flex justify-between"><h2 className="font-display font-semibold">Tareas pendientes</h2><Link to="/tareas" className="text-xs text-primary">Ver todas</Link></div>
