@@ -4,6 +4,18 @@ export const planningActions = ["permanencia", "turno", "cobertura", "alertas"] 
 export function isPlanningActionAllowed(action: string) {
   return planningActions.some((allowed) => allowed === action);
 }
+export type PlanningSchedule = Record<string, Record<string, string>>;
+export function planningDateKey(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+export function getPlanningPeriod(view: string, offset: number) {
+  const start = view === "Mes" ? new Date(2026, 10 + offset, 1) : new Date(2026, 10, 23 + offset * 7);
+  const count = view === "Mes" ? new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate() : 7;
+  return Array.from({ length: count }, (_, index) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + index));
+}
+export function getPlanningShift(schedule: PlanningSchedule, name: string, date: Date, defaults: string[]) {
+  return schedule[name]?.[planningDateKey(date)] ?? defaults[(date.getDay() + 6) % 7] ?? "—";
+}
 export function meetsEnrollmentLeadTime(visit: string, now = Date.now()) {
   return Number.isFinite(Date.parse(visit)) && Date.parse(visit) - now >= 24 * 60 * 60 * 1000;
 }

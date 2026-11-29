@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { supplies, enrollments } from "@/lib/data";
-import { getStockAfterMovement } from "@/lib/operations";
+import { getStockAfterMovement, type PlanningSchedule } from "@/lib/operations";
 
 type Profile = { name: string; role: string };
 export type SyncEntry = { id: number; document: string; action: string; user: string; date: string; stage: string; state: "pending" | "ok" | "error" };
 export type InventoryItem = (typeof supplies)[number] & { category: string; location: string };
 export type Movement = { id: number; item: string; direction: "Entrada" | "Salida"; quantity: number; before: number; after: number; user: string; date: string; location: string; note: string };
-type Operations = { profile: Profile | null; signIn: (p: Profile) => void; signOut: () => void; entries: SyncEntry[]; stage: string; sync: (document: string, action: string, error?: boolean) => void; retry: (id: number) => void; inventory: InventoryItem[]; movements: Movement[]; recordMovement: (item: string, quantity: number, direction: "Entrada" | "Salida", note: string) => boolean; visitors: typeof enrollments; addVisitor: (name: string, docs: string) => void; moveVisitor: (name: string, col: string) => void };
+type Operations = { profile: Profile | null; signIn: (p: Profile) => void; signOut: () => void; entries: SyncEntry[]; stage: string; sync: (document: string, action: string, error?: boolean) => void; retry: (id: number) => void; inventory: InventoryItem[]; movements: Movement[]; recordMovement: (item: string, quantity: number, direction: "Entrada" | "Salida", note: string) => boolean; visitors: typeof enrollments; addVisitor: (name: string, docs: string) => void; moveVisitor: (name: string, col: string) => void; schedule: PlanningSchedule; saveShift: (name: string, date: string, shift: string) => void };
 const Context = createContext<Operations | null>(null);
 export function OperationsProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -15,6 +15,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
   const [inventory, setInventory] = useState<InventoryItem[]>(supplies.map((item, i) => ({ ...item, category: i < 3 ? "Protección personal" : "Embalaje", location: i < 3 ? "Acogida" : "Bodega" })));
   const [movements, setMovements] = useState<Movement[]>([]);
   const [visitors, setVisitors] = useState(enrollments);
+  const [schedule, setSchedule] = useState<PlanningSchedule>({});
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const sequence = useRef(0);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
@@ -53,7 +54,11 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
     setVisitors((old) => old.map((item) => item.name === name ? { ...item, col } : item));
     sync("Enrolamientos Bodenor Flexcenter", `${name} → ${col}`);
   };
-  return <Context.Provider value={{ profile, signIn: setProfile, signOut: () => setProfile(null), entries, stage, sync, retry, inventory, movements, recordMovement, visitors, addVisitor, moveVisitor }}>{children}</Context.Provider>;
+  const saveShift = (name: string, date: string, shift: string) => {
+    setSchedule((old) => ({ ...old, [name]: { ...old[name], [date]: shift } }));
+    sync("Planning Permanencias V2.1", `Turno de ${name} · ${date} → ${shift}`);
+  };
+  return <Context.Provider value={{ profile, signIn: setProfile, signOut: () => setProfile(null), entries, stage, sync, retry, inventory, movements, recordMovement, visitors, addVisitor, moveVisitor, schedule, saveShift }}>{children}</Context.Provider>;
 }
 export function useOperations() {
   const context = useContext(Context);

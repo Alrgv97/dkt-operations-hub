@@ -34,3 +34,4 @@ use the editor.
 - Keep preview identity and synchronization in the shared OperationsProvider, with clearly simulated states and no credentials or external writes — visual flows must remain swappable to authenticated services.
 - Validate operational input in src/lib/operations.ts and test fixed planning structure and enrollment lead time there — one shared rule source prevents inconsistent forms.
 - Source previews without configured official URLs must say they are disconnected; never invent Google document IDs or verified citations — the prototype must not imply official synchronization.
+- Store preview planning overrides by person and local calendar date in OperationsProvider; week, month and display views read the same session state so edits never repeat across dates or disappear on navigation.

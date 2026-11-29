@@ -22,7 +22,7 @@ function Index() {
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
         <Glass className="xl:col-span-2" delay={0.1}>
-          <div className="mb-2 flex items-center justify-between"><h2 className="font-display font-semibold">Indicadores logísticos</h2><span className="text-xs text-muted-foreground">Viajes por día · semana actual</span></div>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2 className="font-display font-semibold">Indicadores logísticos</h2><span className="text-xs text-muted-foreground">Viajes por día · semana de ejemplo</span></div>
           <div className="h-60">
             <ResponsiveContainer>
               <AreaChart data={weekly}>
@@ -49,9 +49,9 @@ function Index() {
         <Glass delay={0.3}>
           <h2 className="mb-3 font-display font-semibold">Estado de operaciones y próximos eventos</h2>
           <div className="space-y-2 text-sm">
-            {trips.slice(1, 3).map((t) => <div key={t.id} className="flex justify-between"><span>{t.id} · {t.route}</span><Pill status={textStatus(t.status)}>{t.status}</Pill></div>)}
+            {trips.slice(1, 3).map((t) => <div key={t.id} className="flex flex-wrap justify-between gap-2"><span>{t.id} · {t.route}</span><Pill status={textStatus(t.status)}>{t.status}</Pill></div>)}
             <div className="my-2 border-t border-border" />
-            {events.slice(0, 3).map((e) => <div key={e.title} className="flex justify-between"><span>{e.title}</span><span className="text-muted-foreground">{e.day}/11 · {e.time}</span></div>)}
+            {events.slice(0, 3).map((e) => <div key={e.title} className="flex flex-wrap justify-between gap-2"><span>{e.title}</span><span className="text-muted-foreground">{e.day}/11 · {e.time}</span></div>)}
           </div>
         </Glass>
       </div>
