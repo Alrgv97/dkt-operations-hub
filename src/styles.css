@@ -10,6 +10,7 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+:root { color-scheme: dark; }
 
 /*
  * Design system definition.
@@ -81,48 +82,49 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.965 0.012 250);
-  --foreground: oklch(0.2 0.03 260);
-  --card: oklch(1 0 0 / 0.62);
-  --card-foreground: oklch(0.2 0.03 260);
-  --popover: oklch(0.99 0.005 250);
-  --popover-foreground: oklch(0.2 0.03 260);
-  --primary: oklch(0.5 0.21 255);
+  --radius: 0.75rem;
+  --background: oklch(0.16 0.045 262);
+  --foreground: oklch(0.96 0.01 250);
+  --card: oklch(0.24 0.06 262 / 0.55);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.21 0.055 262);
+  --popover-foreground: oklch(0.96 0.01 250);
+  --primary: oklch(0.62 0.2 255);
   --primary-foreground: oklch(0.99 0 0);
-  --primary-glow: oklch(0.66 0.17 240);
-  --secondary: oklch(0.93 0.02 250);
-  --secondary-foreground: oklch(0.25 0.04 260);
-  --muted: oklch(0.94 0.012 250);
-  --muted-foreground: oklch(0.5 0.03 255);
-  --accent: oklch(0.9 0.05 250);
-  --accent-foreground: oklch(0.3 0.12 258);
-  --destructive: oklch(0.6 0.22 25);
+  --primary-glow: oklch(0.78 0.14 225);
+  --secondary: oklch(0.28 0.06 262);
+  --secondary-foreground: oklch(0.94 0.01 250);
+  --muted: oklch(0.27 0.05 262);
+  --muted-foreground: oklch(0.72 0.04 250);
+  --accent: oklch(0.32 0.09 258);
+  --accent-foreground: oklch(0.88 0.08 240);
+  --destructive: oklch(0.64 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.65 0.16 150);
-  --warning: oklch(0.8 0.15 85);
-  --info: oklch(0.75 0.12 220);
-  --graphite: oklch(0.22 0.025 260);
+  --success: oklch(0.72 0.17 150);
+  --warning: oklch(0.83 0.15 85);
+  --info: oklch(0.78 0.12 220);
+  --graphite: oklch(0.14 0.03 262);
   --graphite-foreground: oklch(0.92 0.01 250);
-  --border: oklch(0.88 0.02 250 / 0.7);
-  --input: oklch(0.88 0.02 250);
-  --ring: oklch(0.52 0.19 255);
-  --chart-1: oklch(0.52 0.19 255);
-  --chart-2: oklch(0.66 0.17 240);
-  --chart-3: oklch(0.42 0.17 265);
-  --chart-4: oklch(0.65 0.16 150);
-  --chart-5: oklch(0.8 0.15 85);
-  --sidebar: oklch(0.22 0.025 260);
+  --border: oklch(0.7 0.1 250 / 0.18);
+  --input: oklch(0.4 0.06 258);
+  --ring: oklch(0.7 0.17 245);
+  --chart-1: oklch(0.7 0.18 245);
+  --chart-2: oklch(0.8 0.13 220);
+  --chart-3: oklch(0.55 0.2 265);
+  --chart-4: oklch(0.72 0.17 150);
+  --chart-5: oklch(0.83 0.15 85);
+  --sidebar: oklch(0.13 0.04 262 / 0.8);
   --sidebar-foreground: oklch(0.92 0.01 250);
-  --sidebar-primary: oklch(0.52 0.19 255);
+  --sidebar-primary: oklch(0.62 0.2 255);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.3 0.03 260);
+  --sidebar-accent: oklch(0.26 0.06 260);
   --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.3 0.03 260);
-  --sidebar-ring: oklch(0.52 0.19 255);
-  --gradient-app: linear-gradient(145deg, oklch(0.97 0.009 250), oklch(0.95 0.015 250));
-  --gradient-primary: linear-gradient(115deg, var(--primary), oklch(0.48 0.2 255));
-  --shadow-glass: 0 1px 0 oklch(1 0 0 / 0.8) inset, 0 12px 32px -12px oklch(0.4 0.1 260 / 0.25);
+  --sidebar-border: oklch(0.7 0.1 250 / 0.15);
+  --sidebar-ring: oklch(0.62 0.2 255);
+  --gradient-app: radial-gradient(ellipse 80% 60% at 85% -10%, oklch(0.45 0.2 255 / 0.55), transparent 60%), radial-gradient(ellipse 60% 50% at -5% 100%, oklch(0.5 0.16 225 / 0.35), transparent 60%), linear-gradient(160deg, oklch(0.18 0.06 262), oklch(0.12 0.035 265));
+  --gradient-primary: linear-gradient(115deg, oklch(0.6 0.21 258), oklch(0.72 0.15 230));
+  --shadow-glass: 0 1px 0 oklch(1 0 0 / 0.08) inset, 0 20px 40px -18px oklch(0.05 0.05 262 / 0.8);
+  --shadow-glow: 0 0 0 1px oklch(0.7 0.17 245 / 0.4), 0 10px 30px -8px oklch(0.62 0.2 255 / 0.6);
 }
 
 @layer base {
@@ -150,3 +152,8 @@ body { background: var(--gradient-app); background-attachment: fixed; font-famil
 .copilot-panel { bottom: 5rem; right: 1rem; width: min(390px, calc(100vw - 2rem)); height: min(560px, calc(100dvh - 6rem)); }
 @media (min-width: 640px) { .copilot-panel { bottom: 6rem; right: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+@utility glow { box-shadow: var(--shadow-glow); }
+.glass { transition: border-color .2s, transform .2s; }
+.glass:hover { border-color: oklch(0.7 0.15 245 / 0.35); }
+.grid-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: -1; background-image: linear-gradient(oklch(0.7 0.1 250 / 0.05) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.1 250 / 0.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%); }
