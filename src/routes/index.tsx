@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
 import { Glass, Kpi, PageHeader, Pill, textStatus } from "@/components/app/ui";
-import { activity, alerts, events, kpis, tasks, trips, weekly } from "@/lib/data";
+import { TeamHandoff } from "@/components/app/TeamHandoff";
+import { activity, alerts, events, kpis, tasks, trips } from "@/lib/data";
 import { seo } from "@/lib/seo";
 import { useOperations } from "@/components/app/OperationsContext";
 
@@ -21,19 +21,7 @@ function Index() {
         {summaryKpis.map((k, i) => <Kpi key={k.label} label={k.label} value={k.value} hint={k.delta} status={k.status} i={i} />)}
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <Glass className="xl:col-span-2" delay={0.1}>
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2 className="font-display font-semibold">Indicadores logísticos</h2><span className="text-xs text-muted-foreground">Viajes por día · semana de ejemplo</span></div>
-          <div className="h-60">
-            <ResponsiveContainer>
-              <AreaChart data={weekly}>
-                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.4} /><stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} /></linearGradient></defs>
-                <XAxis dataKey="d" axisLine={false} tickLine={false} fontSize={12} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid var(--border)" }} />
-                <Area type="monotone" dataKey="viajes" stroke="var(--chart-1)" strokeWidth={2.5} fill="url(#g)" />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-        </Glass>
+        <TeamHandoff />
         <Glass delay={0.15}>
           <h2 className="mb-3 font-display font-semibold">Alertas importantes</h2>
           <div className="space-y-2">{alerts.map((a) => <div key={a.text} className="rounded-xl bg-muted/60 p-3 text-sm"><Pill status={a.status}>{a.status === "crit" ? "Crítico" : a.status === "warn" ? "Advertencia" : "Info"}</Pill><p className="mt-1.5">{a.text}</p></div>)}</div>

@@ -99,3 +99,30 @@ export const orders = [
   { id: "OC-1044", item: "Repuestos Sprinter", amount: "$ 890.000", requester: "Pablo Sosa", status: "En revisión" },
   { id: "OC-1039", item: "Cascos x30", amount: "$ 310.000", requester: "María López", status: "Rechazada" },
 ];
+
+export type ObjectivePeriod = "Día" | "Semana";
+export type TeamObjective = {
+  id: number;
+  title: string;
+  owner: string;
+  target: number;
+  completed: number;
+  period: ObjectivePeriod;
+  date: string;
+};
+export const teamObjectives: TeamObjective[] = [
+  { id: 1, title: "Inducciones completadas", owner: "Ana Ruiz", target: 4, completed: 3, period: "Día", date: "2026-11-30" },
+  { id: 2, title: "Enrolamientos validados", owner: "Carlos Peña", target: 8, completed: 6, period: "Día", date: "2026-11-30" },
+  { id: 3, title: "Coberturas de turno confirmadas", owner: "María López", target: 6, completed: 6, period: "Día", date: "2026-11-30" },
+  { id: 4, title: "Enrolamientos cerrados", owner: "Equipo Acogida", target: 24, completed: 18, period: "Semana", date: "2026-11-30" },
+  { id: 5, title: "Inducciones realizadas", owner: "Equipo Acogida", target: 12, completed: 10, period: "Semana", date: "2026-11-30" },
+  { id: 6, title: "Pendientes críticos resueltos", owner: "María López", target: 5, completed: 4, period: "Semana", date: "2026-11-30" },
+];
+
+export type HandoffHorizon = "Próximo turno" | "Próximo día" | "Próxima semana";
+export type HandoffPriority = { id: number; text: string; horizon: HandoffHorizon; done: boolean };
+export const handoffPriorities: HandoffPriority[] = [
+  { id: 1, text: "Confirmar documentación pendiente de Diego Molina", horizon: "Próximo turno", done: false },
+  { id: 2, text: "Reponer guantes anticorte talla M", horizon: "Próximo día", done: false },
+  { id: 3, text: "Preparar inducción de nuevos ingresos", horizon: "Próxima semana", done: false },
+];

@@ -21,6 +21,26 @@ describe("Estado compartido de la maqueta", () => {
     expect(result.current.schedule["Ana Ruiz"]?.["2026-12-04"]).toBeUndefined();
     expect(result.current.entries[0]?.document).toBe("Planning Permanencias V2.1");
   });
+  it("mantiene los objetivos por fecha y actualiza el avance sin superar la meta", () => {
+    const { result } = renderHook(useOperations, { wrapper: OperationsProvider });
+    act(() => expect(result.current.saveObjective(1, { completed: 4 })).toBe(true));
+    expect(result.current.objectives.find((item) => item.id === 1)?.completed).toBe(4);
+    act(() => expect(result.current.saveObjective(1, { completed: 9 })).toBe(true));
+    expect(result.current.objectives.find((item) => item.id === 1)?.completed).toBe(4);
+    expect(result.current.objectives.find((item) => item.id === 4)?.completed).toBe(18);
+    act(() => expect(result.current.addObjective({ title: "Revisión de accesos", owner: "Ana Ruiz", target: 3, completed: 0, period: "Día", date: "2026-12-01" })).toBe(true));
+    expect(result.current.objectives.filter((item) => item.date === "2026-12-01")).toHaveLength(1);
+    expect(result.current.objectives.filter((item) => item.date === "2026-11-30" && item.period === "Día")).toHaveLength(3);
+  });
+  it("agrega y resuelve prioridades de la pasada", () => {
+    const { result } = renderHook(useOperations, { wrapper: OperationsProvider });
+    act(() => expect(result.current.addPriority("Confirmar cobertura nocturna", "Próximo turno")).toBe(true));
+    const item = result.current.priorities[0];
+    if (!item) throw new Error("Falta la prioridad");
+    expect(item).toMatchObject({ text: "Confirmar cobertura nocturna", done: false });
+    act(() => result.current.togglePriority(item.id));
+    expect(result.current.priorities.find((priority) => priority.id === item.id)?.done).toBe(true);
+  });
   it("completa la simulación de error y permite reintentar sin escrituras externas", () => {
     vi.useFakeTimers();
     const { result } = renderHook(useOperations, { wrapper: OperationsProvider });

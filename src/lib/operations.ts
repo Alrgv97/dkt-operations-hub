@@ -24,6 +24,27 @@ export function getStockAfterMovement(stock: number, quantity: number, direction
   const result = stock + (direction === "Entrada" ? quantity : -quantity);
   return result >= 0 ? result : null;
 }
+export function normalizeObjectiveProgress(target: number, completed: number) {
+  if (!Number.isInteger(target) || target <= 0 || !Number.isFinite(completed)) return null;
+  return { target, completed: Math.max(0, Math.min(target, Math.round(completed))) };
+}
+export function getObjectiveCompletion(objectives: { target: number; completed: number }[]) {
+  const target = objectives.reduce((sum, item) => sum + item.target, 0);
+  const completed = objectives.reduce((sum, item) => sum + item.completed, 0);
+  return target > 0 ? Math.round((completed / target) * 100) : 0;
+}
+export function shiftLocalDate(dateKey: string, days: number) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  if (!year || !month || !day) return dateKey;
+  const date = new Date(year, month - 1, day + days, 12);
+  return planningDateKey(date);
+}
+export function getWeekStartKey(dateKey: string) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  if (!year || !month || !day) return dateKey;
+  const date = new Date(year, month - 1, day, 12);
+  return shiftLocalDate(planningDateKey(date), -((date.getDay() + 6) % 7));
+}
 export function isValidRut(value: string) {
   const clean = value.replace(/[.\s-]/g, "").toUpperCase();
   if (!/^\d{7,8}[0-9K]$/.test(clean)) return false;
