@@ -3,11 +3,14 @@ import { supplies, enrollments, teamObjectives, handoffPriorities, type HandoffH
 import { getStockAfterMovement, normalizeObjectiveProgress, type PlanningSchedule } from "@/lib/operations";
 
 type Profile = { name: string; role: string };
+export type DevelopmentStatus = "ready" | "wip";
 export type SyncEntry = { id: number; document: string; action: string; user: string; date: string; stage: string; state: "pending" | "ok" | "error" };
 export type InventoryItem = (typeof supplies)[number] & { category: string; location: string };
 export type Movement = { id: number; item: string; direction: "Entrada" | "Salida"; quantity: number; before: number; after: number; user: string; date: string; location: string; note: string };
 type ObjectiveEdit = Partial<Pick<TeamObjective, "title" | "owner" | "target" | "completed">>;
 type Operations = {
+  sectionStatuses: Record<string, DevelopmentStatus>;
+  setSectionStatus: (section: string, status: DevelopmentStatus) => void;
   profile: Profile | null;
   signIn: (p: Profile) => void;
   signOut: () => void;
@@ -33,6 +36,10 @@ type Operations = {
 const Context = createContext<Operations | null>(null);
 
 export function OperationsProvider({ children }: { children: ReactNode }) {
+  const [sectionStatuses, setSectionStatuses] = useState<Record<string, DevelopmentStatus>>({});
+  const setSectionStatus = (section: string, status: DevelopmentStatus) => {
+    setSectionStatuses((old) => ({ ...old, [section]: status }));
+  };
   const [profile, setProfile] = useState<Profile | null>(null);
   const [entries, setEntries] = useState<SyncEntry[]>([]);
   const [stage, setStage] = useState("");
@@ -117,7 +124,7 @@ export function OperationsProvider({ children }: { children: ReactNode }) {
     sync("Pasada de turno Acogida", `${item.done ? "Reabrir" : "Resolver"} prioridad · ${item.text}`);
   };
 
-  return <Context.Provider value={{ profile, signIn: setProfile, signOut: () => setProfile(null), entries, stage, sync, retry, inventory, movements, recordMovement, visitors, addVisitor, moveVisitor, schedule, saveShift, objectives, addObjective, saveObjective, priorities, addPriority, togglePriority }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ sectionStatuses, setSectionStatus, profile, signIn: setProfile, signOut: () => setProfile(null), entries, stage, sync, retry, inventory, movements, recordMovement, visitors, addVisitor, moveVisitor, schedule, saveShift, objectives, addObjective, saveObjective, priorities, addPriority, togglePriority }}>{children}</Context.Provider>;
 }
 
 export function useOperations() {

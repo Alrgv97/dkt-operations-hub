@@ -5,6 +5,17 @@ import { OperationsProvider, useOperations } from "@/components/app/OperationsCo
 afterEach(() => vi.useRealTimers());
 
 describe("Estado compartido de la maqueta", () => {
+  it("cambia manualmente cada sección sin alterar las demás ni sincronizar documentos", () => {
+    const { result } = renderHook(useOperations, { wrapper: OperationsProvider });
+    act(() => result.current.setSectionStatus("/enrolamientos", "wip"));
+    act(() => result.current.setSectionStatus("/transporte", "ready"));
+    expect(result.current.sectionStatuses["/enrolamientos"]).toBe("wip");
+    expect(result.current.sectionStatuses["/transporte"]).toBe("ready");
+    act(() => result.current.setSectionStatus("/enrolamientos", "ready"));
+    expect(result.current.sectionStatuses["/enrolamientos"]).toBe("ready");
+    expect(result.current.sectionStatuses["/transporte"]).toBe("ready");
+    expect(result.current.entries).toHaveLength(0);
+  });
   it("comparte el movimiento, su impacto y el usuario con el historial", () => {
     const { result } = renderHook(useOperations, { wrapper: OperationsProvider });
     act(() => result.current.signIn({ name: "Andrea Pérez", role: "Operador" }));

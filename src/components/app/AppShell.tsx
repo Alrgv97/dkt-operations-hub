@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Access } from "./Access";
 import { useOperations } from "./OperationsContext";
 import { Copilot } from "./Copilot";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type Status = "ready" | "wip";
 const statusInfo = { ready: { label: "Maqueta desarrollada", dot: "bg-success", text: "text-success" }, wip: { label: "En proceso de desarrollo", dot: "bg-warning", text: "text-warning" } } as const;
@@ -29,10 +30,10 @@ const nav = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { profile } = useOperations();
+  const { profile, sectionStatuses, setSectionStatus } = useOperations();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const current = nav.find((item) => item.to === "/" ? path === "/" : path.startsWith(item.to));
-  const info = current ? statusInfo[current.status] : null;
+  const currentStatus = current ? sectionStatuses[current.to] ?? current.status : null;
   return (
     <div className="flex min-h-screen gap-3 p-2 sm:gap-5 sm:p-4">
       <div className="grid-backdrop" aria-hidden />
@@ -43,7 +44,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <div className="mb-2 hidden gap-3 px-2 text-[10px] opacity-70 lg:flex"><span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-success" />Desarrollada</span><span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-warning" />En proceso</span></div>
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto">
-          {nav.map(({ to, label, status, icon: Icon }) => {
+          {nav.map(({ to, label, status: initialStatus, icon: Icon }) => {
+            const status = sectionStatuses[to] ?? initialStatus;
             const active = to === "/" ? path === "/" : path.startsWith(to);
             return (
               <Link key={to} to={to} title={`${label} · ${statusInfo[status].label}`} className={cn("relative flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors hover:bg-sidebar-accent", active && "text-sidebar-primary-foreground")}>
@@ -58,7 +60,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mt-2 border-t border-sidebar-border pt-3 lg:block"><Access /><div className="hidden px-2 text-[10px] opacity-60 lg:block">{profile?.role ?? "Visita de demostración"}</div></div>
       </aside>
       <main className="min-w-0 flex-1 pb-24">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-[10px] font-semibold uppercase text-muted-foreground"><span className="flex flex-wrap items-center gap-2">Operations hub / Acogida{info && <span data-testid="section-status" className={cn("inline-flex items-center gap-1.5 rounded-full border border-current/30 px-2 py-0.5 normal-case", info.text)}><span className={cn("size-1.5 rounded-full", info.dot)} />{info.label} · Backend pendiente</span>}</span><span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-warning animate-pulse" />Maqueta interactiva · Datos simulados</span></div>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 text-[10px] font-semibold uppercase text-muted-foreground">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <span>Operations hub / Acogida</span>
+            {current && currentStatus && <Select value={currentStatus} onValueChange={(value) => { if (value === "ready" || value === "wip") setSectionStatus(current.to, value); }}>
+              <SelectTrigger aria-label={`Estado de desarrollo de ${current.label}`} data-testid="section-status" className={cn("h-8 w-auto max-w-full gap-2 text-xs normal-case", statusInfo[currentStatus].text)}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {(["ready", "wip"] as const).map((status) => <SelectItem key={status} value={status}><span className="inline-flex items-center gap-2"><span className={cn("size-2 shrink-0 rounded-full", statusInfo[status].dot)} />{statusInfo[status].label}</span></SelectItem>)}
+              </SelectContent>
+            </Select>}
+            <span className="normal-case">Backend pendiente</span>
+          </div>
+          <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-warning animate-pulse" />Maqueta interactiva · Datos simulados</span>
+        </div>
         {children}
       </main>
       <Copilot />

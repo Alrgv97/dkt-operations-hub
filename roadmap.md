@@ -10,4 +10,6 @@
 - [x] Aplicar Inter como tipografía principal.
 - [x] Reemplazar indicadores logísticos por objetivos diarios y semanales editables.
 - [x] Añadir prioridades de pasada para turno, día y semana.
-- [x] Probar objetivos, navegación por fechas y presentación responsive.- [x] Marcar cada sección como desarrollada o en proceso.
+- [x] Probar objetivos, navegación por fechas y presentación responsive.
+- [x] Marcar cada sección como desarrollada o en proceso.
+- [x] Permitir seleccionar manualmente el estado de cada sección durante la sesión.
