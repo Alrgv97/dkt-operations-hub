@@ -35,3 +35,4 @@ use the editor.
 - Validate operational input in src/lib/operations.ts and test fixed planning structure and enrollment lead time there — one shared rule source prevents inconsistent forms.
 - Source previews without configured official URLs must say they are disconnected; never invent Google document IDs or verified citations — the prototype must not imply official synchronization.
 - Store preview planning overrides by person and local calendar date in OperationsProvider; week, month and display views read the same session state so edits never repeat across dates or disappear on navigation.
+- Section development status (ready/wip) lives in the nav array in AppShell.tsx — one place for the engineer guide badges in sidebar and header.

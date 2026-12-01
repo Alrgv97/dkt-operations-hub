@@ -7,7 +7,7 @@
 - [x] Corregir planning por fecha y conservar cambios entre pantallas durante la sesión.
 - [x] Revisar pantallas, sincronización e identidad Ready to Play y textos desconectados.
 - [x] Verificar flujos en escritorio y móvil y guardar los cambios.
-- [ ] Aplicar Inter como tipografía principal.
-- [ ] Reemplazar indicadores logísticos por objetivos diarios y semanales editables.
-- [ ] Añadir prioridades de pasada para turno, día y semana.
-- [ ] Probar objetivos, navegación por fechas y presentación responsive.
+- [x] Aplicar Inter como tipografía principal.
+- [x] Reemplazar indicadores logísticos por objetivos diarios y semanales editables.
+- [x] Añadir prioridades de pasada para turno, día y semana.
+- [x] Probar objetivos, navegación por fechas y presentación responsive.- [x] Marcar cada sección como desarrollada o en proceso.
