@@ -166,3 +166,7 @@ body { background: var(--gradient-app); background-attachment: fixed; font-famil
 h1.font-display { background: linear-gradient(100deg, var(--foreground) 40%, var(--primary-glow)); background-clip: text; color: transparent; }
 .grid-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, oklch(0.78 0.14 225 / 0.07) 50%, transparent); height: 30%; animation: scan 9s linear infinite; }
 @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(400%); } }
+.hero-band { position: relative; overflow: hidden; border: 1px solid oklch(0.7 0.15 245 / 0.25); background: radial-gradient(ellipse 60% 120% at 100% 0%, oklch(0.6 0.21 258 / 0.45), transparent 60%), linear-gradient(120deg, oklch(0.22 0.07 262 / 0.8), oklch(0.15 0.05 264 / 0.6)); box-shadow: 0 20px 50px -25px oklch(0.62 0.2 255 / 0.6), inset 0 1px 0 oklch(1 0 0 / 0.08); }
+.hero-band::after { content: ""; position: absolute; right: -40px; top: -60%; width: 220px; height: 220%; transform: rotate(25deg); border-left: 1px solid oklch(0.78 0.14 225 / 0.35); border-right: 18px solid oklch(0.78 0.14 225 / 0.08); pointer-events: none; }
+.kpi-value { background: linear-gradient(180deg, var(--foreground), var(--primary-glow)); background-clip: text; color: transparent; text-shadow: 0 0 30px oklch(0.7 0.17 245 / 0.25); }
+.kpi-card::after { content: ""; position: absolute; width: 140px; height: 140px; right: -50px; bottom: -70px; border-radius: 50%; background: oklch(0.62 0.2 255 / 0.25); filter: blur(30px); pointer-events: none; }
