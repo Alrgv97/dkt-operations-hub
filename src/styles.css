@@ -157,3 +157,12 @@ body { background: var(--gradient-app); background-attachment: fixed; font-famil
 .glass { transition: border-color .2s, transform .2s; }
 .glass:hover { border-color: oklch(0.7 0.15 245 / 0.35); }
 .grid-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: -1; background-image: linear-gradient(oklch(0.7 0.1 250 / 0.05) 1px, transparent 1px), linear-gradient(90deg, oklch(0.7 0.1 250 / 0.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%); }
+
+/* Futuristic depth layer */
+.glass { position: relative; isolation: isolate; background: linear-gradient(155deg, oklch(0.3 0.08 258 / 0.6), oklch(0.18 0.05 262 / 0.5)); box-shadow: 0 1px 0 oklch(1 0 0 / 0.1) inset, 0 -1px 0 oklch(0 0 0 / 0.3) inset, 0 24px 50px -20px oklch(0.04 0.05 262 / 0.9), 0 0 0 1px oklch(0.7 0.15 245 / 0.06); }
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, oklch(0.78 0.14 225 / 0.55), transparent 35%, transparent 65%, oklch(0.6 0.21 258 / 0.45)); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; z-index: -1; }
+.glass:hover { transform: translateY(-2px); box-shadow: 0 1px 0 oklch(1 0 0 / 0.12) inset, 0 30px 60px -20px oklch(0.04 0.05 262 / 0.95), 0 0 32px -6px oklch(0.62 0.2 255 / 0.45); }
+.sidebar-hud { background: linear-gradient(180deg, oklch(0.18 0.06 262 / 0.85), oklch(0.11 0.035 264 / 0.9)); box-shadow: 0 0 0 1px oklch(0.7 0.15 245 / 0.12), 0 30px 60px -20px oklch(0.03 0.05 262), inset 1px 0 0 oklch(0.78 0.14 225 / 0.15); }
+h1.font-display { background: linear-gradient(100deg, var(--foreground) 40%, var(--primary-glow)); background-clip: text; color: transparent; }
+.grid-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, oklch(0.78 0.14 225 / 0.07) 50%, transparent); height: 30%; animation: scan 9s linear infinite; }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(400%); } }

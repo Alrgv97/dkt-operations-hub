@@ -37,12 +37,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen gap-3 p-2 sm:gap-5 sm:p-4">
       <div className="grid-backdrop" aria-hidden />
-      <aside className="sticky top-4 flex h-[calc(100vh-2rem)] w-16 shrink-0 flex-col items-center gap-1 rounded-2xl border border-sidebar-border bg-sidebar py-4 text-sidebar-foreground shadow-xl backdrop-blur-xl lg:w-64 lg:items-stretch lg:px-3">
+      <aside className="sticky top-4 flex h-[calc(100vh-2rem)] w-16 shrink-0 flex-col items-center gap-1 rounded-2xl border border-sidebar-border bg-sidebar py-4 sidebar-hud text-sidebar-foreground shadow-xl backdrop-blur-xl lg:w-64 lg:items-stretch lg:px-3">
         <div className="mb-4 flex items-center gap-2 px-2">
           <div className="grid size-9 place-items-center rounded-lg bg-gradient-primary glow font-display text-sm font-bold text-primary-foreground">DKT</div>
           <div className="hidden leading-tight lg:block"><div className="font-display text-sm font-semibold">Logistics</div><div className="text-[10px] uppercase opacity-60">Ready to play</div></div>
         </div>
-        <div className="mb-2 hidden gap-3 px-2 text-[10px] opacity-70 lg:flex"><span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-success" />Desarrollada</span><span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-warning" />En proceso</span></div>
+        <div className="mb-2 hidden gap-3 px-2 text-[10px] opacity-70 lg:flex"><span className="flex items-center gap-1"><span className="size-1.5 rounded-full bg-warning" />En proceso</span></div>
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto">
           {nav.map(({ to, label, status: initialStatus, icon: Icon }) => {
             const status = sectionStatuses[to] ?? initialStatus;
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-gradient-primary glow" transition={{ type: "spring", duration: 0.35 }} />}
                 <Icon className="relative size-[18px] shrink-0" />
                 <span className="relative hidden min-w-0 flex-1 truncate text-[12px] lg:inline">{label}</span>
-                <span aria-label={statusInfo[status].label} className={cn("absolute right-1 top-1 size-2 rounded-full lg:static lg:size-2 lg:shrink-0", statusInfo[status].dot)} />
+                {status === "wip" && <span aria-label={statusInfo[status].label} className={cn("absolute right-1 top-1 size-2 rounded-full animate-pulse lg:static lg:size-2 lg:shrink-0", statusInfo[status].dot)} />}
               </Link>
             );
           })}
