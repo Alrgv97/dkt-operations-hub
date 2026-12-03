@@ -18,7 +18,7 @@ function Page() {
         <Kpi label="Viajes pendientes" value={String(trips.filter((t) => t.status !== "Realizado").length)} status="warn" i={1} />
         <Kpi label="Alertas" value={c("Alerta")} status="crit" i={2} />
       </div>
-      <Glass>
+      <Glass title="Detalle de transporte" defaultOpen>
         <Table head={["Viaje", "Vehículo", "Conductor", "Ruta", "Hora", "Estado"]} rows={trips.map((t) => [<b key="i">{t.id}</b>, t.vehicle, t.driver, t.route, t.time, <Pill key="s" status={textStatus(t.status)}>{t.status}</Pill>])} />
       </Glass>
     </>

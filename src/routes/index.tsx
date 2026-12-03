@@ -22,20 +22,16 @@ function Index() {
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
         <TeamHandoff />
-        <Glass delay={0.15}>
-          <h2 className="mb-3 font-display font-semibold">Alertas importantes</h2>
+        <Glass delay={0.15} title="Alertas importantes" defaultOpen>
           <div className="space-y-2">{alerts.map((a) => <div key={a.text} className="rounded-xl bg-muted/60 p-3 text-sm"><Pill status={a.status}>{a.status === "crit" ? "Crítico" : a.status === "warn" ? "Advertencia" : "Info"}</Pill><p className="mt-1.5">{a.text}</p></div>)}</div>
         </Glass>
-        <Glass delay={0.2}>
-          <h2 className="mb-3 font-display font-semibold">Actividad reciente</h2>
+        <Glass delay={0.2} title="Actividad reciente">
           <ol className="relative space-y-4 border-l border-border pl-4">{entries.slice(0, 3).map((entry) => <li key={entry.id} className="text-sm"><b>{entry.user}</b> · {entry.action}<div className="mt-1 text-xs text-muted-foreground">{entry.date} · {entry.state === "pending" ? "Pendiente" : entry.state === "error" ? "Error · demo" : "Sincronizado · demo"}</div></li>)}{activity.slice(0, entries.length ? 1 : 4).map((a) => <li key={a.what} className="text-sm"><span className="absolute -left-1 mt-1.5 size-2 rounded-full bg-primary" /><b>{a.who}</b> {a.what}<div className="text-xs text-muted-foreground">{a.when} · Ejemplo</div></li>)}</ol>
         </Glass>
-        <Glass delay={0.25}>
-          <div className="mb-3 flex justify-between"><h2 className="font-display font-semibold">Tareas pendientes</h2><Link to="/tareas" className="text-xs text-primary">Ver todas</Link></div>
+        <Glass delay={0.25} title="Tareas pendientes" extra={<Link to="/tareas" className="text-xs text-primary">Ver todas</Link>}>
           <div className="space-y-2">{tasks.filter((t) => t.status !== "Completada").map((t) => <div key={t.title} className="flex items-center justify-between gap-2 text-sm"><span className="truncate">{t.title}</span><Pill status={textStatus(t.status)}>{t.status}</Pill></div>)}</div>
         </Glass>
-        <Glass delay={0.3}>
-          <h2 className="mb-3 font-display font-semibold">Estado de operaciones y próximos eventos</h2>
+        <Glass delay={0.3} title="Estado de operaciones y próximos eventos">
           <div className="space-y-2 text-sm">
             {trips.slice(1, 3).map((t) => <div key={t.id} className="flex flex-wrap justify-between gap-2"><span>{t.id} · {t.route}</span><Pill status={textStatus(t.status)}>{t.status}</Pill></div>)}
             <div className="my-2 border-t border-border" />

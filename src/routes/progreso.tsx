@@ -19,7 +19,7 @@ function Page() {
         <Kpi label="Tareas pendientes" value={String(tasks.length - done)} status="warn" i={1} />
         <Kpi label="Cumplimiento" value={`${pct}%`} status="info" i={2} />
       </div>
-      <Glass>
+      <Glass title="Cumplimiento del mes" defaultOpen>
         <div className="mb-2 text-sm font-medium">Cumplimiento del mes</div>
         <div className="h-3 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-gradient-primary" style={{ width: `${pct}%` }} /></div>
       </Glass>

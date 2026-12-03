@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Status } from "@/lib/data";
 
@@ -22,10 +23,21 @@ export function textStatus(s: string): Status {
   return "info";
 }
 
-export function Glass({ className, children, delay = 0 }: { className?: string; children: ReactNode; delay?: number }) {
+export function Glass({ className, children, delay = 0, title, extra, defaultOpen = false }: { className?: string; children: ReactNode; delay?: number; title?: string; extra?: ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay }} className={cn("glass min-w-0 p-5", className)}>
-      {children}
+      {title ? <>
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+            <ChevronDown className={cn("size-4 shrink-0 text-primary transition-transform", !open && "-rotate-90")} />
+            <h2 className="truncate font-display font-semibold">{title}</h2>
+          </button>
+          {extra}
+          <button type="button" onClick={() => setOpen((v) => !v)} className="shrink-0 rounded-full border border-border px-2.5 py-0.5 text-[11px] text-muted-foreground hover:text-foreground">{open ? "Ocultar" : "Mostrar"}</button>
+        </div>
+        <AnimatePresence initial={false}>{open && <motion.div key="c" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden"><div className="pt-3">{children}</div></motion.div>}</AnimatePresence>
+      </> : children}
     </motion.div>
   );
 }

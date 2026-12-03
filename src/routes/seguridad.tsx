@@ -18,7 +18,7 @@ function Page() {
         <Kpi label="Observaciones" value="1" status="warn" i={2} />
         <Kpi label="Días sin accidentes" value="34" status="info" i={3} />
       </div>
-      <Glass>
+      <Glass title="Registros de seguridad" defaultOpen>
         <div className="space-y-2">{incidents.map((i) => <div key={i.id} className="flex items-center justify-between gap-3 rounded-xl bg-muted/50 p-3 text-sm"><div><span className="mr-2 font-semibold">{i.id}</span>{i.text}<div className="text-xs text-muted-foreground">{i.type} · {i.date}</div></div><Pill status={i.status}>{i.type}</Pill></div>)}</div>
       </Glass>
     </>

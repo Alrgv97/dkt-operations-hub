@@ -17,7 +17,7 @@ function Page() {
   return (
     <>
       <PageHeader title="Tareas" subtitle="Pendiente · En proceso · Completada · Bloqueada" />
-      <Glass className="mb-4">
+      <Glass className="mb-4" title="Crear tarea">
         <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (!title) return; setTasks([{ title, owner: owner || "Sin asignar", due: due || "—", status: "Pendiente" }, ...tasks]); setTitle(""); setOwner(""); setDue(""); }}>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Nueva tarea" className="flex-1 rounded-xl border border-input bg-popover px-3 py-2 text-sm" />
           <input value={owner} onChange={(e) => setOwner(e.target.value)} placeholder="Responsable" className="rounded-xl border border-input bg-popover px-3 py-2 text-sm" />
@@ -25,7 +25,7 @@ function Page() {
           <button className="rounded-xl bg-gradient-primary px-4 py-2 text-sm font-medium text-primary-foreground">Crear</button>
         </form>
       </Glass>
-      <Glass>
+      <Glass title="Listado de tareas" defaultOpen>
         <Table head={["Tarea", "Responsable", "Fecha límite", "Estado"]} rows={tasks.map((t, i) => [
           <b key="t">{t.title}</b>, t.owner, t.due,
           <div key="s" className="flex items-center gap-2"><Pill status={textStatus(t.status)}>{t.status}</Pill>
