@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { Activity, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Status } from "@/lib/data";
 
@@ -44,9 +44,9 @@ export function Glass({ className, children, delay = 0, title, extra, defaultOpe
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle: string; actions?: ReactNode }) {
   return (
-    <div className="hero-band mb-6 flex flex-wrap items-end justify-between gap-4 rounded-2xl p-6">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-full">
-        <h1 className="break-words font-display text-2xl font-semibold sm:text-3xl">{title}</h1>
+        <h1 className="break-words text-2xl font-semibold tracking-tight sm:text-[32px]">{title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       </div>
       {actions}
@@ -56,11 +56,11 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 
 export function Kpi({ label, value, hint, status = "info", i = 0 }: { label: string; value: string; hint?: string; status?: Status; i?: number }) {
   return (
-    <motion.div whileHover={{ y: -3 }} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: i * 0.05 }} className="glass kpi-card overflow-hidden p-5">
-      <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}<span className={cn("size-2 rounded-full shadow-[0_0_10px_currentColor]", dot[status])} /></div>
-      <div className="kpi-value mt-3 font-display text-4xl font-bold tabular-nums">{value}</div>
-      <div className="kpi-bar mt-3 h-1 rounded-full bg-muted"><div className={cn("h-full w-2/3 rounded-full", dot[status])} /></div>
-      {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: i * 0.05 }} className="glass overflow-hidden p-5">
+      <div className="flex items-center justify-between"><span className="icon-chip"><Activity className="size-4" /></span><span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold", tone[status])}><span className={cn("size-1.5 rounded-full", dot[status])} />{status === "ok" ? "OK" : status === "warn" ? "Atención" : status === "crit" ? "Crítico" : "Info"}</span></div>
+      <div className="kpi-value mt-4 text-3xl font-bold tabular-nums">{value}</div>
+      <div className="mt-1 text-sm font-semibold">{label}</div>
+      {hint && <div className="mt-0.5 text-xs text-muted-foreground">{hint}</div>}
     </motion.div>
   );
 }
